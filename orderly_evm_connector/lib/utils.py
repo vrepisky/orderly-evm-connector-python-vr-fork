@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 import base58
 import base64
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from eth_account.messages import encode_structured_data
+from eth_account.messages import encode_typed_data
 from web3 import Web3
 
 from orderly_evm_connector.error import (
@@ -128,7 +128,7 @@ def generate_signature(orderly_secret, message=None):
 def generate_wallet_signature(wallet_secret, message=None):
     private_key = f"0x{wallet_secret}"
     _message = message
-    encoded_message = encode_structured_data(_message)
+    encoded_message = encode_typed_data(full_message=_message)
     w3 = Web3()
     signed_message = w3.eth.account.sign_message(
         encoded_message, private_key=private_key
