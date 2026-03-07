@@ -150,7 +150,7 @@ def get_endpoints(orderly_testnet):
             orderly_websocket_private_endpoint,
         )
     else:
-        orderly_endpoint = "https://api.orderly.org/"
+        orderly_endpoint = "https://api.orderly.org"
         orderly_websocket_public_endpoint = "wss://ws-evm.orderly.org/ws/stream"
         orderly_websocket_private_endpoint = (
             "wss://ws-private-evm.orderly.org/v2/ws/private/stream"
